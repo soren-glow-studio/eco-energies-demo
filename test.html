@@ -401,7 +401,7 @@ function verdict(){
  else if(A.besoin=='Remplacer mon chauffage'&&!apt()&&eau)sol='Pompe à chaleur air/eau';
  if(A.place=='Dans la rue')v.push(['no','Sans place privée, une borne à domicile n\'est pas posable.']);
  else if(A.exterieur=='Aucun emplacement')v.push(['no','Sans emplacement extérieur, un système classique n\'est pas posable. Seule une étude peut dire s\'il existe une alternative.']);
- else v.push(['',`Piste adaptée : <b>${sol}</b>`]);
+ else v.push(['',`${autre()?'Demande notée':'Piste adaptée'} : <b>${sol}</b>`]);
  if(borne()&&(A.place=='Parking de copropriété'||apt()))v.push(['w1','En copropriété : une demande au syndic est à prévoir. La prime Advenir peut s\'appliquer.']);
  if(pv()&&apt())v.push(['w1','En appartement, la toiture appartient à la copropriété : un vote est nécessaire.']);
  if(A.toit=='Nord')v.push(['w1','Une toiture plein nord produit peu : à étudier avant d\'aller plus loin.']);
@@ -414,7 +414,7 @@ function verdict(){
 function result(){
  const{v,sol}=verdict(),bad=v.some(x=>x[0]=='no'),warn=v.filter(x=>x[0]=='w1').length;
  const hot=!bad&&A.statut=='Propriétaire'&&A.delai!='Je me renseigne';
- const dot=c=>`<i class="dot" style="background:${c}"></i>`;const tag=bad?dot('#d6453d')+'Bloquant':hot&&warn<2?dot('#7fd15a')+'Prioritaire':dot('#e8a317')+'À vérifier';
+ const dot=c=>`<i class="dot" style="background:${c}"></i>`;const tag=bad?dot('#d6453d')+'Bloquant':hot&&warn<2?dot('#7fd15a')+'Prioritaire':dot('#e8a317')+'À qualifier';
  const rows=[['Contact',`${A.prenom} ${A.nom}`],['Téléphone',A.tel],['E-mail',A.email],['Adresse',A.adresse],['Logement',`${A.logement}, ${A.statut}`],['Projet',A.besoin],...[['Stationnement',A.place],['Toiture',A.toit],['Extérieur',A.exterieur],['Copropriété',A.copro],['Chauffage',A.chauffage],['Demande',A.travail]].filter(r=>r[1]),['Piste',bad?'À étudier':sol],['Délai',A.delai]];
  $('#box').innerHTML=`<h3>${esc(A.prenom)}, voici votre résultat</h3><p class="hint">Première orientation, à confirmer lors d'une visite.</p>${v.map(x=>`<div class="v ${x[0]}">${x[1]}</div>`).join('')}<div class="nav"><button class="back" id="re">↺ Recommencer</button><button class="btn s" id="see" style="background:var(--n);color:#fff">Démo : voir la fiche reçue</button></div><div class="lead" id="lead" hidden><h4><span>Nouvelle demande</span><span>${tag}</span></h4><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><div class="ph">${Object.values(P).map(u=>`<img src="${u}" alt="Photo envoyée">`).join('')}</div></div>`;
  $('#see').onclick=()=>{$('#lead').hidden=false;$('#lead').scrollIntoView({block:'nearest'})};
