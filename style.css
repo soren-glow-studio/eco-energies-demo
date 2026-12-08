@@ -261,6 +261,6 @@ figure.irve{margin:0;text-align:center}figure.irve figcaption{font-size:11px;col
 .prod p,.ben p,.fc a,.fc span,.fc p,.ad-card li{font-size:15.5px}
 /* Photo du hero entière (format 10/7), jamais rognée */
 .hr{aspect-ratio:10/7;min-height:0}
-@media(min-width:901px){.hg{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.hr{align-self:start;margin:clamp(26px,9vh,96px) 24px 24px 0;border-radius:16px}}
+@media(min-width:901px){.hg{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.hg{overflow:clip}.hr{position:sticky;top:112px;align-self:start;margin:clamp(26px,9vh,96px) 24px 24px 0;border-radius:16px}}
 @media(max-width:900px){.hr{min-height:0}}
 @media(max-width:600px){.grid3,.grid4{grid-template-columns:1fr}.hl{padding:26px 16px}.fb a{margin:0 16px 0 0}}
